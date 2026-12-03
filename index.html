@@ -1,1 +1,81 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dinesh | My Portfolio</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#080b14;color:white}
+header{padding:22px 8%;display:flex;justify-content:space-between;align-items:center;background:#101522;position:sticky;top:0}
+.logo{font-size:25px;font-weight:bold;color:#65a5ff}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px}
+.hero h1{font-size:48px;margin:15px}
+.hero h1 span{color:#65a5ff}
+.hero p{color:#b5bfd1;font-size:18px;line-height:1.8}
+.tag{color:#65a5ff;font-size:18px}
+.btn{display:inline-block;margin-top:25px;padding:14px 28px;background:#347df0;color:white;text-decoration:none;border-radius:8px}
+section{padding:75px 10%;text-align:center}
+h2{font-size:32px;margin-bottom:25px;color:#65a5ff}
+section p{color:#c4ccdc;line-height:1.8}
+.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:20px;margin-top:30px}
+.card{background:#151d2d;padding:30px;border-radius:12px;width:240px}
+.card h3{margin-bottom:12px}
+footer{padding:25px;text-align:center;background:#101522;color:#aaa}
+@media(max-width:600px){
+header{padding:18px 4%;flex-direction:column;gap:15px}
+nav a{margin:0 7px;font-size:12px}
+.hero h1{font-size:36px}
+section{padding:60px 6%}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DINESH.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div class="tag">WELCOME TO MY PORTFOLIO</div>
+<h1>Hi, I'm <span>Dinesh</span></h1>
+<p>Welcome to my personal website.<br>
+I'm passionate about technology and creativity.</p>
+<a class="btn" href="#about">Explore My Website</a>
+</div>
+
+<section id="about">
+<h2>About Me</h2>
+<p>Hello! I'm Dinesh. This is my personal portfolio website.
+Here you can learn more about me, my interests and my skills.
+I'm excited to learn, create and grow.</p>
+</section>
+
+<section id="skills">
+<h2>My Skills</h2>
+<div class="cards">
+<div class="card"><h3>HTML</h3><p>Web page structure</p></div>
+<div class="card"><h3>CSS</h3><p>Creative web design</p></div>
+<div class="card"><h3>Learning</h3><p>Always improving</p></div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+<p>Thank you for visiting my portfolio!</p>
+<a class="btn" href="mailto:your-email@example.com">Email Me</a>
+</section>
+
+<footer>
+<p>© 2026 Dinesh. All Rights Reserved.</p>
+</footer>
+</body>
+</html>
+
