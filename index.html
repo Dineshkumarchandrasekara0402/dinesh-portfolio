@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,257 +7,714 @@
 <title>Dinesh Kumar | Portfolio</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
-body{
-font-family:Arial,sans-serif;
-background:#080b18;
-color:white;
-overflow-x:hidden;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
-header{
-position:sticky;top:0;z-index:100;
-display:flex;justify-content:space-between;
-align-items:center;padding:20px 8%;
-background:rgba(12,16,35,.95);
-backdrop-filter:blur(15px);
-border-bottom:1px solid #242c48;
+
+body {
+  font-family: Arial, sans-serif;
+  background: #080812;
+  color: white;
+  overflow-x: hidden;
 }
-.logo{font-size:27px;font-weight:bold;color:#70a5ff}
-nav{display:flex;gap:22px}
-nav a{
-color:#ddd;text-decoration:none;font-size:14px;
-transition:.3s;
+
+html {
+  scroll-behavior: smooth;
 }
-nav a:hover,nav a.active{color:#70a5ff}
-.hero{
-min-height:90vh;display:flex;align-items:center;
-justify-content:center;text-align:center;
-padding:50px 20px;
-background:radial-gradient(ellipse at top,#172b55 0%,#080b18 65%);
+
+:root {
+  --purple: #a855f7;
+  --blue: #6366f1;
+  --card: #17172b;
+  --light: #c4b5fd;
 }
-.hero-content{max-width:800px}
-.tag{color:#8d9fff;letter-spacing:4px;font-size:14px}
-.hero h1{font-size:55px;margin:25px 0}
-.hero h1 span{
-background:linear-gradient(90deg,#62a5ff,#b18aff);
--webkit-background-clip:text;color:transparent;
+
+header {
+  width: 100%;
+  padding: 18px 8%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  background: rgba(8,8,18,0.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #292943;
 }
-.hero p{color:#bdc5d8;line-height:1.9;font-size:17px}
-.btn{
-display:inline-block;margin:25px 8px 0;
-padding:14px 28px;border-radius:30px;
-background:linear-gradient(90deg,#3979f6,#8555ed);
-color:white;text-decoration:none;
-transition:.3s;border:none;cursor:pointer;
+
+.logo {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--light);
 }
-.btn:hover{transform:translateY(-4px);box-shadow:0 8px 25px #3979f655}
-section{padding:85px 10%;text-align:center;scroll-margin-top:75px}
-h2{font-size:35px;margin-bottom:35px;color:#83aaff}
-.section-text{
-max-width:800px;margin:auto;
-color:#bfc9df;line-height:2;font-size:16px;
+
+nav {
+  display: flex;
+  gap: 22px;
 }
-.cards{
-display:flex;justify-content:center;
-flex-wrap:wrap;gap:22px;margin-top:35px;
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: 0.3s;
 }
-.card{
-background:linear-gradient(145deg,#151e38,#101629);
-border:1px solid #293858;
-border-radius:18px;padding:30px;
-width:250px;transition:.3s;
+
+nav a:hover {
+  color: var(--purple);
 }
-.card:hover{
-transform:translateY(-8px);
-border-color:#79a8ff;
-box-shadow:0 10px 30px #3265bd22;
+
+section {
+  padding: 100px 8%;
 }
-.card h3{color:#83aaff;margin-bottom:15px}
-.card p{color:#bfc9df;line-height:1.8;font-size:14px}
-.skill{max-width:650px;margin:25px auto;text-align:left}
-.skill-info{display:flex;justify-content:space-between;margin-bottom:10px}
-.bar{height:9px;background:#222e49;border-radius:20px;overflow:hidden}
-.progress{
-height:100%;width:0;
-background:linear-gradient(90deg,#3987ff,#a16aff);
-border-radius:20px;
-transition:width 1.5s;
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 30%, #5b21b633, transparent 35%),
+    radial-gradient(circle at 80% 70%, #2563eb33, transparent 35%);
 }
-.contact-box{
-max-width:600px;margin:auto;
-padding:35px;background:#151d32;
-border:1px solid #344365;border-radius:20px;
+
+.hero-content {
+  max-width: 800px;
 }
-.contact-box p{color:#c4ccdc;line-height:2}
-footer{
-padding:25px;text-align:center;
-background:#101522;color:#9ba8c2;
-border-top:1px solid #29334a;
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 75px);
+  margin-bottom: 20px;
 }
-@media(max-width:700px){
-header{flex-direction:column;gap:18px;padding:18px 5%}
-nav{gap:13px;flex-wrap:wrap;justify-content:center}
-nav a{font-size:12px}
-.hero h1{font-size:38px}
-.hero p{font-size:15px}
-section{padding:65px 6%}
-h2{font-size:29px}
+
+.gradient-text {
+  background: linear-gradient(90deg, #a855f7, #60a5fa);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero h3 {
+  color: #c4b5fd;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  color: #aaa;
+  line-height: 1.8;
+  font-size: 17px;
+}
+
+.main-btn {
+  display: inline-block;
+  margin-top: 30px;
+  padding: 14px 28px;
+  border-radius: 30px;
+  color: white;
+  text-decoration: none;
+  background: linear-gradient(90deg, #9333ea, #4f46e5);
+  transition: 0.3s;
+}
+
+.main-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 25px #9333ea88;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 35px;
+  margin-bottom: 35px;
+}
+
+.about-box {
+  max-width: 850px;
+  margin: auto;
+  padding: 35px;
+  background: var(--card);
+  border: 1px solid #39395b;
+  border-radius: 20px;
+  line-height: 1.9;
+  color: #ccc;
+  text-align: center;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.info-card {
+  background: var(--card);
+  border: 1px solid #39395b;
+  border-radius: 18px;
+  padding: 28px 18px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.35s;
+}
+
+.info-card:hover {
+  transform: translateY(-9px);
+  border-color: var(--purple);
+  box-shadow: 0 0 22px #8b5cf655;
+}
+
+.info-card span {
+  font-size: 48px;
+}
+
+.info-card h3 {
+  margin: 15px 0 10px;
+  color: white;
+  font-size: 19px;
+}
+
+.info-card p {
+  color: #a78bfa;
+  font-size: 14px;
+}
+
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  background: var(--card);
+  padding: 35px;
+  border-radius: 20px;
+  border: 1px solid #39395b;
+  text-align: center;
+  line-height: 2.2;
+}
+
+.contact-box a {
+  color: #c4b5fd;
+  text-decoration: none;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid #292943;
+  color: #888;
+}
+
+/* DETAIL PAGE */
+
+#detailsPage {
+  display: none;
+  min-height: 100vh;
+  padding: 130px 8% 70px;
+  animation: pageOpen 0.5s ease;
+}
+
+.back-button {
+  background: linear-gradient(90deg, #9333ea, #4f46e5);
+  color: white;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.back-button:hover {
+  transform: translateX(-5px);
+}
+
+.detail-box {
+  max-width: 750px;
+  margin: 35px auto;
+  padding: 40px;
+  background: var(--card);
+  border: 1px solid #39395b;
+  border-radius: 22px;
+  text-align: center;
+  box-shadow: 0 0 30px #8b5cf622;
+}
+
+#detailEmoji {
+  font-size: 75px;
+  margin-bottom: 20px;
+}
+
+#detailTitle {
+  font-size: 32px;
+  color: var(--light);
+  margin-bottom: 15px;
+}
+
+#detailDescription {
+  color: #ccc;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+#detailItems {
+  text-align: left;
+  margin-top: 30px;
+}
+
+#detailItems div {
+  padding: 14px;
+  margin-bottom: 10px;
+  background: #22223b;
+  border-radius: 10px;
+  color: #eee;
+  line-height: 1.6;
+  border-left: 3px solid var(--purple);
+}
+
+@keyframes pageOpen {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 750px) {
+  header {
+    padding: 15px 5%;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  nav {
+    gap: 13px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  section {
+    padding: 85px 5%;
+  }
+
+  .hero {
+    padding-top: 150px;
+  }
+
+  .hero h3 {
+    font-size: 18px;
+  }
+
+  .detail-box {
+    padding: 25px 18px;
+  }
+
+  #detailsPage {
+    padding: 150px 5% 50px;
+  }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<div class="logo">DINESH.</div>
-<nav>
-<a href="#home">Home</a>
-<a href="#about">About</a>
-<a href="#education">Education</a>
-<a href="#skills">Skills</a>
-<a href="#projects">Projects</a>
-<a href="#contact">Contact</a>
-</nav>
+<!-- NAVIGATION -->
+<header id="siteHeader">
+  <div class="logo">DINESH.</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
+<main id="mainContent">
+
 <!-- HOME -->
-<section class="hero" id="home">
-<div class="hero-content">
-<div class="tag">WELCOME TO MY PORTFOLIO</div>
-<h1>Hi, I'm <span>Dinesh Kumar</span></h1>
-<p>
-Aspiring Professional | Technology Enthusiast<br>
-Passionate about technology, creativity and continuous learning.
-</p>
-<a href="#about" class="btn">Explore My Profile</a>
-<a href="#contact" class="btn">Contact Me</a>
-</div>
+<section class="hero reveal" id="home">
+  <div class="hero-content">
+    <h1>Hi, I'm <span class="gradient-text">Dinesh Kumar</span></h1>
+
+    <h3>Electrical & Electronics Diploma Student</h3>
+
+    <p>
+      Welcome to my personal portfolio.
+      I am interested in Electrical Engineering,
+      Computer Applications and Industrial Automation.
+      Explore my education, skills and projects.
+    </p>
+
+    <a href="#about" class="main-btn">Explore My Portfolio →</a>
+  </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about">
-<h2>About Me</h2>
-<p class="section-text">
-Hello! I'm Dinesh Kumar, a motivated and hardworking individual
-interested in technology, computers and innovation.
-I have knowledge of computer operations, MS Office, data entry
-and basic web development using HTML and CSS.
-<br><br>
-I enjoy learning new technologies, improving my technical
-knowledge and taking on new challenges. I believe in teamwork,
-dedication, positive thinking and continuous improvement.
-My goal is to build a successful career and contribute positively
-to an organization.
-</p>
+<section id="about" class="reveal">
+  <h2 class="section-title">👤 About Me</h2>
+
+  <div class="about-box">
+    <p>
+      Hello! I'm <strong>Dinesh Kumar</strong>.
+      I have studied Diploma in Electrical and Electronics Engineering
+      and ITI in Computer Operator and Programming Assistant (COPA).
+    </p>
+
+    <p>
+      I have an interest in electrical systems, computer applications,
+      data entry and industrial automation.
+      I am always interested in learning new technical skills.
+    </p>
+  </div>
 </section>
 
 <!-- EDUCATION -->
-<section id="education">
-<h2>Education</h2>
-<div class="cards">
-<div class="card">
-<h3>Diploma</h3>
-<p>Government Polytechnic College, Coimbatore</p>
-<p>Electrical and Electronics Engineering</p>
-</div>
-<div class="card">
-<h3>ITI</h3>
-<p>Government ITI, Tiruppur</p>
-<p>Computer Operator and Programming Assistant (COPA)</p>
-</div>
-</div>
+<section id="education" class="reveal">
+  <h2 class="section-title">🎓 My Education</h2>
+
+  <div class="card-grid">
+
+    <div class="info-card" onclick="openPage('diploma')">
+      <span>⚡</span>
+      <h3>Diploma - EEE</h3>
+      <p>Click to explore →</p>
+    </div>
+
+    <div class="info-card" onclick="openPage('iti')">
+      <span>💻</span>
+      <h3>ITI - COPA</h3>
+      <p>Click to explore →</p>
+    </div>
+
+  </div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills">
-<h2>My Skills</h2>
+<section id="skills" class="reveal">
+  <h2 class="section-title">🛠️ My Skills</h2>
 
-<div class="skill">
-<div class="skill-info"><span>HTML</span><span>Learning</span></div>
-<div class="bar"><div class="progress" data-width="75%"></div></div>
-</div>
+  <div class="card-grid">
 
-<div class="skill">
-<div class="skill-info"><span>CSS</span><span>Learning</span></div>
-<div class="bar"><div class="progress" data-width="65%"></div></div>
-</div>
+    <div class="info-card" onclick="openPage('office')">
+      <span>📊</span>
+      <h3>MS Office</h3>
+      <p>Click to explore →</p>
+    </div>
 
-<div class="skill">
-<div class="skill-info"><span>MS Office</span><span>Computer Skills</span></div>
-<div class="bar"><div class="progress" data-width="80%"></div></div>
-</div>
+    <div class="info-card" onclick="openPage('html')">
+      <span>🌐</span>
+      <h3>HTML & CSS</h3>
+      <p>Click to explore →</p>
+    </div>
 
-<div class="skill">
-<div class="skill-info"><span>Data Entry</span><span>Computer Skills</span></div>
-<div class="bar"><div class="progress" data-width="80%"></div></div>
-</div>
+    <div class="info-card" onclick="openPage('electrical')">
+      <span>⚡</span>
+      <h3>Electrical Basics</h3>
+      <p>Click to explore →</p>
+    </div>
 
-<div class="skill">
-<div class="skill-info"><span>Communication</span><span>Soft Skill</span></div>
-<div class="bar"><div class="progress" data-width="75%"></div></div>
-</div>
+    <div class="info-card" onclick="openPage('plc')">
+      <span>🔧</span>
+      <h3>PLC Basics</h3>
+      <p>Click to explore →</p>
+    </div>
+
+    <div class="info-card" onclick="openPage('computer')">
+      <span>🖥️</span>
+      <h3>Computer Basics</h3>
+      <p>Click to explore →</p>
+    </div>
+
+    <div class="info-card" onclick="openPage('data')">
+      <span>📁</span>
+      <h3>Data Entry</h3>
+      <p>Click to explore →</p>
+    </div>
+
+  </div>
 </section>
 
 <!-- PROJECTS -->
-<section id="projects">
-<h2>My Projects</h2>
-<div class="cards">
-<div class="card">
-<h3>Personal Portfolio</h3>
-<p>A personal website developed using HTML and CSS to showcase my profile, education and skills.</p>
-</div>
-<div class="card">
-<h3>Technical Learning</h3>
-<p>Exploring computer technology, web development and new technical concepts.</p>
-</div>
-</div>
+<section id="projects" class="reveal">
+  <h2 class="section-title">🚀 My Projects</h2>
+
+  <div class="card-grid">
+
+    <div class="info-card" onclick="openPage('project1')">
+      <span>🏭</span>
+      <h3>PLC Based Object Counting System</h3>
+      <p>Click to explore →</p>
+    </div>
+
+    <div class="info-card" onclick="openPage('project2')">
+      <span>🌐</span>
+      <h3>Personal Portfolio Website</h3>
+      <p>Click to explore →</p>
+    </div>
+
+  </div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact">
-<h2>Contact Me</h2>
-<div class="contact-box">
-<p>Interested in connecting or discussing opportunities? Feel free to contact me.</p>
-<p><strong>Email:</strong> dineshk83131@gmail.com</p>
-<a class="btn" href="mailto:dineshk83131@gmail.com">Email Me</a>
-<a class="btn" href="https://github.com/Dineshkumarchandrasekara0402" target="_blank">GitHub Profile</a>
-</div>
+<section id="contact" class="reveal">
+  <h2 class="section-title">📩 Contact Me</h2>
+
+  <div class="contact-box">
+    <p>📧 Email:
+      <a href="mailto:dineshk83131@gmail.com">
+        dineshk83131@gmail.com
+      </a>
+    </p>
+
+    <p>📍 Location: Coimbatore, Tamil Nadu</p>
+
+    <p>💼 Thank you for visiting my portfolio!</p>
+  </div>
 </section>
 
-<footer>
-<p>© 2026 Dinesh Kumar. All Rights Reserved.</p>
+</main>
+
+<!-- COMMON DETAIL PAGE -->
+<section id="detailsPage">
+
+  <button class="back-button" onclick="goBack()">
+    ← Back to Portfolio
+  </button>
+
+  <div class="detail-box">
+
+    <div id="detailEmoji"></div>
+
+    <h2 id="detailTitle"></h2>
+
+    <p id="detailDescription"></p>
+
+    <div id="detailItems"></div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer id="siteFooter">
+  <p>© 2026 Dinesh Kumar | Personal Portfolio</p>
 </footer>
 
 <script>
-// Animate skill bars when skills section is opened
-const observer = new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-document.querySelectorAll('.progress').forEach(bar=>{
-bar.style.width=bar.dataset.width;
-});
-observer.disconnect();
+
+/* EDUCATION + SKILLS + PROJECT DETAILS */
+
+const pageData = {
+
+  diploma: {
+    emoji: "⚡",
+    title: "Diploma in EEE",
+    description: "Electrical and Electronics Engineering",
+    items: [
+      "🎓 Government Polytechnic College, Coimbatore",
+      "⚙️ Electrical Machines",
+      "🔌 Electrical Circuits",
+      "🔋 Battery Technology",
+      "🏭 Industrial Automation"
+    ]
+  },
+
+  iti: {
+    emoji: "💻",
+    title: "ITI - COPA",
+    description: "Computer Operator and Programming Assistant",
+    items: [
+      "🎓 Government ITI, Tiruppur",
+      "🖥️ Computer Fundamentals",
+      "⌨️ Typing and Data Entry",
+      "📊 MS Office",
+      "🌐 Internet and Web Basics"
+    ]
+  },
+
+  office: {
+    emoji: "📊",
+    title: "MS Office",
+    description: "Office productivity and computer application skills.",
+    items: [
+      "📝 MS Word - Document Creation",
+      "📊 MS Excel - Basic Formulas and Spreadsheets",
+      "📽️ PowerPoint - Presentation Creation",
+      "📂 File Management"
+    ]
+  },
+
+  html: {
+    emoji: "🌐",
+    title: "HTML & CSS",
+    description: "Basic knowledge of website design and development.",
+    items: [
+      "🌐 HTML - Web Page Structure",
+      "🎨 CSS - Styling and Layout",
+      "📱 Responsive Design Basics"
+    ]
+  },
+
+  electrical: {
+    emoji: "⚡",
+    title: "Electrical Basics",
+    description: "Fundamental electrical engineering knowledge.",
+    items: [
+      "🔌 Electrical Circuits",
+      "⚡ Voltage, Current and Resistance",
+      "🔋 Battery Basics",
+      "〰️ AC and DC Fundamentals"
+    ]
+  },
+
+  plc: {
+    emoji: "🔧",
+    title: "PLC Basics",
+    description: "Introduction to industrial automation.",
+    items: [
+      "🏭 PLC Fundamentals",
+      "📋 Ladder Logic Basics",
+      "🔘 Sensors and Switches",
+      "⚙️ Automation Concepts"
+    ]
+  },
+
+  computer: {
+    emoji: "🖥️",
+    title: "Computer Basics",
+    description: "Fundamental computer operation skills.",
+    items: [
+      "💾 Computer Fundamentals",
+      "🪟 Windows Operating System",
+      "📁 File and Folder Management",
+      "⌨️ Keyboard Skills"
+    ]
+  },
+
+  data: {
+    emoji: "📁",
+    title: "Data Entry",
+    description: "Basic data entry and information management.",
+    items: [
+      "⌨️ Data Entry",
+      "📊 Spreadsheet Handling",
+      "📂 Record Management",
+      "🔍 Data Accuracy"
+    ]
+  },
+
+  project1: {
+    emoji: "🏭",
+    title: "PLC Based Object Counting System",
+    description: "An automation project designed to count objects moving on a conveyor using PLC concepts.",
+    items: [
+      "⚙️ PLC Based Control",
+      "🔘 Object Detection Sensor",
+      "📊 Object Counting",
+      "🏭 Conveyor Automation",
+      "🎯 Goal: Automatic object counting"
+    ]
+  },
+
+  project2: {
+    emoji: "🌐",
+    title: "Personal Portfolio Website",
+    description: "A personal portfolio website to present education, skills and projects.",
+    items: [
+      "💻 HTML",
+      "🎨 CSS",
+      "✨ Interactive Design",
+      "📱 Responsive Layout"
+    ]
+  }
+
+};
+
+/* OPEN DETAIL PAGE */
+
+function openPage(key) {
+
+  const data = pageData[key];
+
+  if (!data) return;
+
+  document.getElementById("mainContent").style.display = "none";
+  document.getElementById("siteHeader").style.display = "none";
+  document.getElementById("siteFooter").style.display = "none";
+
+  document.getElementById("detailsPage").style.display = "block";
+
+  document.getElementById("detailEmoji").textContent = data.emoji;
+  document.getElementById("detailTitle").textContent = data.title;
+  document.getElementById("detailDescription").textContent = data.description;
+
+  const items = document.getElementById("detailItems");
+
+  items.replaceChildren();
+
+  data.items.forEach(item => {
+    const div = document.createElement("div");
+    div.textContent = item;
+    items.appendChild(div);
+  });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
 }
-});
-},{threshold:0.2});
 
-observer.observe(document.querySelector('#skills'));
+/* BACK TO PORTFOLIO */
 
-// Highlight active navigation link
-const sections=document.querySelectorAll('section[id]');
-const links=document.querySelectorAll('nav a');
+function goBack() {
 
-window.addEventListener('scroll',()=>{
-let current='';
-sections.forEach(section=>{
-if(window.scrollY>=section.offsetTop-150){
-current=section.id;
+  document.getElementById("detailsPage").style.display = "none";
+
+  document.getElementById("mainContent").style.display = "block";
+  document.getElementById("siteHeader").style.display = "flex";
+  document.getElementById("siteFooter").style.display = "block";
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
 }
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+    }
+
+  });
+
+}, { threshold: 0.1 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
 });
-links.forEach(link=>{
-link.classList.toggle('active',link.getAttribute('href')==='#'+current);
-});
-});
+
 </script>
 
 </body>
