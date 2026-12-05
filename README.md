@@ -1,2 +1,2 @@
-# dinesh-portfolio
+# dinesh
 Dinesh Kumar - Personal Portfolio Website
