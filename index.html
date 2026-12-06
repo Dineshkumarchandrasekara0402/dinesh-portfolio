@@ -719,3 +719,560 @@ document.querySelectorAll(".reveal").forEach(element => {
 
 </body>
 </html>
+
+<!-- 3D SPORTS VIDEO SECTION -->
+<section id="sports-3d" class="sports3d-section">
+
+  <div class="sports3d-heading">
+    <h2>3D Sports <span>Videos</span></h2>
+    <p>Explore the world of sports highlights</p>
+  </div>
+
+  <div class="sports3d-carousel">
+
+    <button class="sports3d-arrow" onclick="changeSports(-1)">❮</button>
+
+    <div class="sports3d-stage" id="sports3dStage">
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_1"
+          title="Cricket Highlights" allowfullscreen></iframe>
+        <h3>🏏 Cricket Highlights</h3>
+      </div>
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_2"
+          title="Football Highlights" allowfullscreen></iframe>
+        <h3>⚽ Football Highlights</h3>
+      </div>
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_3"
+          title="Racing Highlights" allowfullscreen></iframe>
+        <h3>🏎️ Racing Highlights</h3>
+      </div>
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_4"
+          title="Basketball Highlights" allowfullscreen></iframe>
+        <h3>🏀 Basketball Highlights</h3>
+      </div>
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_5"
+          title="Sports Highlights" allowfullscreen></iframe>
+        <h3>🏆 Sports Highlights</h3>
+      </div>
+
+    </div>
+
+    <button class="sports3d-arrow" onclick="changeSports(1)">❯</button>
+
+  </div>
+
+  <div class="sports3d-dots" id="sports3dDots"></div>
+
+</section>
+
+<style>
+.sports3d-section {
+  padding: 85px 15px;
+  background: #10101b;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.sports3d-heading h2 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.sports3d-heading h2 span {
+  color: #a855f7;
+}
+
+.sports3d-heading p {
+  color: #aaa;
+  margin-bottom: 35px;
+}
+
+.sports3d-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.sports3d-stage {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  height: 340px;
+  perspective: 1200px;
+}
+
+.sports3d-card {
+  position: absolute;
+  width: 320px;
+  max-width: 75%;
+  left: 50%;
+  top: 10px;
+  padding: 12px;
+  background: #211a32;
+  border: 1px solid #a855f7;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px #0008;
+  box-sizing: border-box;
+  transition: transform .65s ease, opacity .65s ease;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.sports3d-card iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+}
+
+.sports3d-card h3 {
+  font-size: 17px;
+  margin: 14px 0 5px;
+}
+
+.sports3d-card.active {
+  transform: translateX(-50%) translateZ(100px) scale(1.05);
+  opacity: 1;
+  z-index: 5;
+}
+
+.sports3d-card.left {
+  transform: translateX(-125%) rotateY(35deg) scale(.78);
+  opacity: .75;
+  z-index: 3;
+}
+
+.sports3d-card.right {
+  transform: translateX(25%) rotateY(-35deg) scale(.78);
+  opacity: .75;
+  z-index: 3;
+}
+
+.sports3d-card.far-left {
+  transform: translateX(-190%) rotateY(45deg) scale(.6);
+  opacity: .3;
+  z-index: 1;
+}
+
+.sports3d-card.far-right {
+  transform: translateX(90%) rotateY(-45deg) scale(.6);
+  opacity: .3;
+  z-index: 1;
+}
+
+.sports3d-arrow {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #a855f7;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.sports3d-arrow:hover {
+  background: #7e22ce;
+}
+
+.sports3d-dots {
+  margin-top: 20px;
+}
+
+.sports3d-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 5px;
+  border-radius: 50%;
+  background: #666;
+  cursor: pointer;
+}
+
+.sports3d-dot.active {
+  background: #a855f7;
+  width: 24px;
+  border-radius: 10px;
+}
+
+@media(max-width:600px) {
+  .sports3d-stage {
+    height: 280px;
+  }
+
+  .sports3d-card {
+    width: 270px;
+  }
+
+  .sports3d-card.left {
+    transform: translateX(-110%) rotateY(25deg) scale(.7);
+  }
+
+  .sports3d-card.right {
+    transform: translateX(10%) rotateY(-25deg) scale(.7);
+  }
+
+  .sports3d-heading h2 {
+    font-size: 29px;
+  }
+
+  .sports3d-arrow {
+    width: 35px;
+    height: 35px;
+  }
+}
+</style>
+
+<script>
+const sportsCards = document.querySelectorAll(".sports3d-card");
+const sportsDots = document.getElementById("sports3dDots");
+
+let sportsActive = 0;
+
+const sportsClasses = [
+  "far-left",
+  "left",
+  "active",
+  "right",
+  "far-right"
+];
+
+function showSports() {
+  sportsCards.forEach((card, index) => {
+    card.className = "sports3d-card";
+
+    let difference =
+      (index - sportsActive + sportsCards.length) %
+      sportsCards.length;
+
+    if (difference > sportsCards.length / 2) {
+      difference -= sportsCards.length;
+    }
+
+    if (difference >= -2 && difference <= 2) {
+      card.classList.add(sportsClasses[difference + 2]);
+    }
+  });
+
+  sportsDots.innerHTML = "";
+
+  sportsCards.forEach((card, index) => {
+    const dot = document.createElement("span");
+    dot.className = "sports3d-dot";
+
+    if (index === sportsActive) {
+      dot.classList.add("active");
+    }
+
+    dot.onclick = () => {
+      sportsActive = index;
+      showSports();
+    };
+
+    sportsDots.appendChild(dot);
+  });
+}
+
+function changeSports(direction) {
+  sportsActive =
+    (sportsActive + direction + sportsCards.length) %
+    sportsCards.length;
+
+  showSports();
+}
+
+showSports();
+
+<!-- 3D SPORTS VIDEO SECTION -->
+<section id="sports-3d" class="sports3d-section">
+
+  <div class="sports3d-heading">
+    <h2>3D Sports <span>Videos</span></h2>
+    <p>Explore the world of sports highlights</p>
+  </div>
+
+  <div class="sports3d-carousel">
+
+    <button class="sports3d-arrow" onclick="changeSports(-1)">❮</button>
+
+    <div class="sports3d-stage" id="sports3dStage">
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_1"
+          title="Cricket Highlights" allowfullscreen></iframe>
+        <h3>🏏 Cricket Highlights</h3>
+      </div>
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_2"
+          title="Football Highlights" allowfullscreen></iframe>
+        <h3>⚽ Football Highlights</h3>
+      </div>
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_3"
+          title="Racing Highlights" allowfullscreen></iframe>
+        <h3>🏎️ Racing Highlights</h3>
+      </div>
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_4"
+          title="Basketball Highlights" allowfullscreen></iframe>
+        <h3>🏀 Basketball Highlights</h3>
+      </div>
+
+      <div class="sports3d-card">
+        <iframe src="https://www.youtube.com/embed/VIDEO_ID_5"
+          title="Sports Highlights" allowfullscreen></iframe>
+        <h3>🏆 Sports Highlights</h3>
+      </div>
+
+    </div>
+
+    <button class="sports3d-arrow" onclick="changeSports(1)">❯</button>
+
+  </div>
+
+  <div class="sports3d-dots" id="sports3dDots"></div>
+
+</section>
+
+<style>
+.sports3d-section {
+  padding: 85px 15px;
+  background: #10101b;
+  color: white;
+  text-align: center;
+  overflow: hidden;
+}
+
+.sports3d-heading h2 {
+  font-size: 38px;
+  margin-bottom: 10px;
+}
+
+.sports3d-heading h2 span {
+  color: #a855f7;
+}
+
+.sports3d-heading p {
+  color: #aaa;
+  margin-bottom: 35px;
+}
+
+.sports3d-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.sports3d-stage {
+  position: relative;
+  width: 100%;
+  max-width: 850px;
+  height: 340px;
+  perspective: 1200px;
+}
+
+.sports3d-card {
+  position: absolute;
+  width: 320px;
+  max-width: 75%;
+  left: 50%;
+  top: 10px;
+  padding: 12px;
+  background: #211a32;
+  border: 1px solid #a855f7;
+  border-radius: 18px;
+  box-shadow: 0 10px 35px #0008;
+  box-sizing: border-box;
+  transition: transform .65s ease, opacity .65s ease;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+
+.sports3d-card iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+}
+
+.sports3d-card h3 {
+  font-size: 17px;
+  margin: 14px 0 5px;
+}
+
+.sports3d-card.active {
+  transform: translateX(-50%) translateZ(100px) scale(1.05);
+  opacity: 1;
+  z-index: 5;
+}
+
+.sports3d-card.left {
+  transform: translateX(-125%) rotateY(35deg) scale(.78);
+  opacity: .75;
+  z-index: 3;
+}
+
+.sports3d-card.right {
+  transform: translateX(25%) rotateY(-35deg) scale(.78);
+  opacity: .75;
+  z-index: 3;
+}
+
+.sports3d-card.far-left {
+  transform: translateX(-190%) rotateY(45deg) scale(.6);
+  opacity: .3;
+  z-index: 1;
+}
+
+.sports3d-card.far-right {
+  transform: translateX(90%) rotateY(-45deg) scale(.6);
+  opacity: .3;
+  z-index: 1;
+}
+
+.sports3d-arrow {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: #a855f7;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.sports3d-arrow:hover {
+  background: #7e22ce;
+}
+
+.sports3d-dots {
+  margin-top: 20px;
+}
+
+.sports3d-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin: 5px;
+  border-radius: 50%;
+  background: #666;
+  cursor: pointer;
+}
+
+.sports3d-dot.active {
+  background: #a855f7;
+  width: 24px;
+  border-radius: 10px;
+}
+
+@media(max-width:600px) {
+  .sports3d-stage {
+    height: 280px;
+  }
+
+  .sports3d-card {
+    width: 270px;
+  }
+
+  .sports3d-card.left {
+    transform: translateX(-110%) rotateY(25deg) scale(.7);
+  }
+
+  .sports3d-card.right {
+    transform: translateX(10%) rotateY(-25deg) scale(.7);
+  }
+
+  .sports3d-heading h2 {
+    font-size: 29px;
+  }
+
+  .sports3d-arrow {
+    width: 35px;
+    height: 35px;
+  }
+}
+</style>
+
+<script>
+const sportsCards = document.querySelectorAll(".sports3d-card");
+const sportsDots = document.getElementById("sports3dDots");
+
+let sportsActive = 0;
+
+const sportsClasses = [
+  "far-left",
+  "left",
+  "active",
+  "right",
+  "far-right"
+];
+
+function showSports() {
+  sportsCards.forEach((card, index) => {
+    card.className = "sports3d-card";
+
+    let difference =
+      (index - sportsActive + sportsCards.length) %
+      sportsCards.length;
+
+    if (difference > sportsCards.length / 2) {
+      difference -= sportsCards.length;
+    }
+
+    if (difference >= -2 && difference <= 2) {
+      card.classList.add(sportsClasses[difference + 2]);
+    }
+  });
+
+  sportsDots.innerHTML = "";
+
+  sportsCards.forEach((card, index) => {
+    const dot = document.createElement("span");
+    dot.className = "sports3d-dot";
+
+    if (index === sportsActive) {
+      dot.classList.add("active");
+    }
+
+    dot.onclick = () => {
+      sportsActive = index;
+      showSports();
+    };
+
+    sportsDots.appendChild(dot);
+  });
+}
+
+function changeSports(direction) {
+  sportsActive =
+    (sportsActive + direction + sportsCards.length) %
+    sportsCards.length;
+
+  showSports();
+}
+
+showSports();
+</script>
